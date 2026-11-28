@@ -2525,5 +2525,264 @@
         "subtitle": "Flatland Cavalry",
         "audioPath": "audios/flatland-cavalry-country-star.mp3",
         "posterPath": ""
+    },
+    {
+        "id": "362",
+        "title": "I'm Not Lisa",
+        "subtitle": "Jessi Colter",
+        "audioPath": "audios/jessi-colter-im-not-lisa.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "363",
+        "title": "Don't You Think This Outlaw Bit's Done Got Out of Hand",
+        "subtitle": "Waylon Jennings",
+        "audioPath": "audios/waylon-jennings-dont-you-think-this-outlaw-bits-done-got-out-of-hand.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "364",
+        "title": "I'm a Ramblin' Man",
+        "subtitle": "Waylon Jennings",
+        "audioPath": "audios/waylon-jennings-im-a-ramblin-man.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "365",
+        "title": "Lonesome, On'ry and Mean",
+        "subtitle": "Waylon Jennings",
+        "audioPath": "audios/waylon-jennings-lonesome-onry-and-mean.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "366",
+        "title": "Never Really Mine",
+        "subtitle": "Kaitlin Butts",
+        "audioPath": "audios/kaitlin-butts-never-really-mine.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "367",
+        "title": "Truth In Tears",
+        "subtitle": "J.D. Graham",
+        "audioPath": "audios/j.d.-graham-truth-in-tears.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "368",
+        "title": "Bottle Tells Me So",
+        "subtitle": "Ashley McBryde",
+        "audioPath": "audios/ashley-mcbryde-bottle-tells-me-so.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "369",
+        "title": "Time Traveler",
+        "subtitle": "Emily Scott Robinson",
+        "audioPath": "audios/emily-scott-robinson-time-traveler.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "370",
+        "title": "Red Headed Stranger",
+        "subtitle": "Willie Nelson",
+        "audioPath": "audios/willie-nelson-red-headed-stranger.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "371",
+        "title": "London Homesick Blues",
+        "subtitle": "Jerry Jeff Walker",
+        "audioPath": "audios/jerry-jeff-walker-london-homesick-blues.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "372",
+        "title": "Me and Paul",
+        "subtitle": "Willie Nelson",
+        "audioPath": "audios/willie-nelson-me-and-paul.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "373",
+        "title": "Bloody Mary Morning",
+        "subtitle": "Willie Nelson",
+        "audioPath": "audios/willie-nelson-bloody-mary-morning.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "374",
+        "title": "I Think I'll Just Stay Here and Drink",
+        "subtitle": "Merle Haggard",
+        "audioPath": "audios/merle-haggard-i-think-ill-just-stay-here-and-drink.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "375",
+        "title": "Big City",
+        "subtitle": "Merle Haggard",
+        "audioPath": "audios/merle-haggard-big-city.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "376",
+        "title": "Are the Good Times Really Over",
+        "subtitle": "Merle Haggard",
+        "audioPath": "audios/merle-haggard-are-the-good-times-really-over.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "377",
+        "title": "Act Naturally",
+        "subtitle": "Buck Owens",
+        "audioPath": "audios/buck-owens-act-naturally.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "378",
+        "title": "Together Again",
+        "subtitle": "Buck Owens",
+        "audioPath": "audios/buck-owens-together-again.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "379",
+        "title": "Tulsa Time",
+        "subtitle": "Don Williams",
+        "audioPath": "audios/don-williams-tulsa-time.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "380",
+        "title": "Streets of Bakersfield",
+        "subtitle": "Buck Owens",
+        "audioPath": "audios/buck-owens-streets-of-bakersfield.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "381",
+        "title": "Good Ole Boys Like Me",
+        "subtitle": "Don Williams",
+        "audioPath": "audios/don-williams-good-ole-boys-like-me.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "382",
+        "title": "Tonight I Think I'm Gonna Go Downtown",
+        "subtitle": "Joe Ely",
+        "audioPath": "audios/joe-ely-tonight-i-think-im-gonna-go-downtown.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "383",
+        "title": "Me and Billy the Kid",
+        "subtitle": "Joe Ely",
+        "audioPath": "audios/joe-ely-me-and-billy-the-kid.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "384",
+        "title": "Put Another Log on the Fire",
+        "subtitle": "Tompall Glaser",
+        "audioPath": "audios/tompall-glaser-put-another-log-on-the-fire.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "385",
+        "title": "Ain't Living Long Like This",
+        "subtitle": "Rodney Crowell",
+        "audioPath": "audios/rodney-crowell-aint-living-long-like-this.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "386",
+        "title": "Tehachapi",
+        "subtitle": "Margo Cilker",
+        "audioPath": "audios/margo-cilker-tehachapi.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "387",
+        "title": "Tulsa's Last Holiday",
+        "subtitle": "Willi Carlisle",
+        "audioPath": "audios/willi-carlisle-tulsas-last-holiday.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "388",
+        "title": "On the Ranch",
+        "subtitle": "Emily Nenni",
+        "audioPath": "audios/emily-nenni-on-the-ranch.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "389",
+        "title": "Stayin' Out Late",
+        "subtitle": "Silverada",
+        "audioPath": "audios/silverada-stayin-out-late.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "390",
+        "title": "The Weary Kind",
+        "subtitle": "Ryan Bingham",
+        "audioPath": "audios/ryan-bingham-the-weary-kind.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "391",
+        "title": "Porch Swing Angel",
+        "subtitle": "Muscadine Bloodline",
+        "audioPath": "audios/muscadine-bloodline-porch-swing-angel.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "392",
+        "title": "A Cigarette",
+        "subtitle": "Gavin Adcock",
+        "audioPath": "audios/gavin-adcock-a-cigarette.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "393",
+        "title": "I'm Movin' On",
+        "subtitle": "Hank Snow",
+        "audioPath": "audios/hank-snow-im-movin-on.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "394",
+        "title": "In the Jailhouse Now",
+        "subtitle": "Webb Pierce",
+        "audioPath": "audios/webb-pierce-in-the-jailhouse-now.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "395",
+        "title": "Long Black Veil",
+        "subtitle": "Lefty Frizzell",
+        "audioPath": "audios/lefty-frizzell-long-black-veil.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "396",
+        "title": "Walking the Floor Over You",
+        "subtitle": "Ernest Tubb",
+        "audioPath": "audios/ernest-tubb-walking-the-floor-over-you.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "397",
+        "title": "Co injection",
+        "subtitle": "Braxton Keith",
+        "audioPath": "audios/braxton-keith-co-injection.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "398",
+        "title": "Shenandoah Shakedown",
+        "subtitle": "John R. Miller",
+        "audioPath": "audios/john-r.-miller-shenandoah-shakedown.mp3",
+        "posterPath": ""
     }
 ]
