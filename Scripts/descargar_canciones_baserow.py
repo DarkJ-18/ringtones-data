@@ -27,7 +27,7 @@ if not TABLE_ID:
 
 def descargar_archivo(url, destino):
     try:
-        if os.path.exists(destino):
+        if os.path.exists(destino) and os.path.getsize(destino) > 0:
             print(f"  [OMITIDO] Ya existe: {os.path.basename(destino)}")
             return True
             
@@ -38,10 +38,21 @@ def descargar_archivo(url, destino):
         with open(destino, 'wb') as f:
             for chunk in respuesta.iter_content(chunk_size=8192):
                 f.write(chunk)
+                
+        if not os.path.exists(destino) or os.path.getsize(destino) == 0:
+            print(f"  [ERROR] Archivo descargado vacío: {os.path.basename(destino)}")
+            if os.path.exists(destino):
+                try: os.remove(destino)
+                except Exception: pass
+            return False
+            
         print(f"  [OK] Guardado: {os.path.basename(destino)}")
         return True
     except Exception as e:
         print(f"  [ERROR] Al descargar {url}: {e}")
+        if os.path.exists(destino) and os.path.getsize(destino) == 0:
+            try: os.remove(destino)
+            except Exception: pass
         return False
 
 def main():
@@ -92,9 +103,11 @@ def main():
         return max_id + 1
 
     # Verificar si una cancion ya existe en el JSON
-    def exists_in_json(title, subtitle):
+    def exists_in_json(title, subtitle, audio_path=""):
         for item in db_json:
-            if item.get("title", "").lower() == title.lower() and item.get("subtitle", "").lower() == subtitle.lower():
+            if audio_path and item.get("audioPath") == audio_path:
+                return True
+            if item.get("title", "").strip().lower() == title.strip().lower() and item.get("subtitle", "").strip().lower() == subtitle.strip().lower():
                 return True
         return False
     
@@ -139,7 +152,7 @@ def main():
                         print(f"[AVISO] '{nombre_base}' no tiene un archivo adjunto en la columna '{COL_AUDIO}'.")
                     continue
                     
-                if exists_in_json(title, subtitle):
+                if exists_in_json(title, subtitle, f"audios/{nombre_base_kebab}.mp3"):
                     print(f"  [OMITIDO] '{nombre_base}' ya está registrado en el JSON.")
                     total_omitidos += 1
                     continue

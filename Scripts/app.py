@@ -236,8 +236,20 @@ def clean_youtube_title(title_str):
 
 def extract_title_and_artist(youtube_title):
     title = youtube_title.strip()
-    if ' - ' in title:
-        parts = title.split(' - ', 1)
+    # Normalizar separadores comunes en YouTube: guion medio (–), guion largo (—), doble barra (//) y barra vertical (|)
+    normalized = title.replace(" – ", " - ").replace(" — ", " - ")
+    if ' - ' in normalized:
+        parts = normalized.split(' - ', 1)
+        artist = parts[0].strip()
+        song = parts[1].strip()
+        return clean_youtube_title(song), clean_youtube_title(artist)
+    elif ' // ' in normalized:
+        parts = normalized.split(' // ', 1)
+        artist = parts[0].strip()
+        song = parts[1].strip()
+        return clean_youtube_title(song), clean_youtube_title(artist)
+    elif ' | ' in normalized:
+        parts = normalized.split(' | ', 1)
         artist = parts[0].strip()
         song = parts[1].strip()
         return clean_youtube_title(song), clean_youtube_title(artist)
@@ -297,25 +309,113 @@ def apply_anti_copyright_effects(cancion, pitch, bass, pan, pan_dinamico=False):
         
     return cancion
 
-def get_cached_audio(url, ffmpeg_path, js_runtimes, log_func=print):
-    url = sanitize_youtube_url(url)
+def resolve_search_to_video_url(query: str, max_duration: int = 600, js_runtimes=None, ffmpeg_path=""):
+    """
+    Resuelve consultas de búsqueda (ytsearch o texto plano) al URL del video más relevante,
+    descartando directos, podcasts o videos largos (>10 min) para proteger la RAM y CPU de la PC.
+    """
+    clean_query = query.strip()
+    if clean_query.lower().startswith("ytsearch"):
+        clean_query = re.sub(r'^ytsearch\d*:\s*', '', clean_query, flags=re.I)
+        
+    candidates_queries = [
+        f"ytsearch5:{clean_query}",
+    ]
+    # Si la búsqueda tiene texto entre paréntesis (álbum, subtítulo) que suele dar 0 resultados en YouTube,
+    # agregar búsqueda alternativa limpia sin paréntesis
+    if "(" in clean_query and ")" in clean_query:
+        no_parens = re.sub(r'\(.*?\)', '', clean_query).strip()
+        if no_parens:
+            candidates_queries.append(f"ytsearch5:{no_parens}")
+            
+    ydl_opts = {
+        "extract_flat": True,
+        "quiet": True,
+        "no_warnings": True,
+        "noplaylist": True,
+    }
+    if js_runtimes:
+        ydl_opts["js_runtimes"] = js_runtimes
+    if ffmpeg_path and os.path.exists(ffmpeg_path):
+        ydl_opts["ffmpeg_location"] = ffmpeg_path
+
+    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+        for q in candidates_queries:
+            try:
+                res = ydl.extract_info(q, download=False)
+                if not res:
+                    continue
+                entries = res.get("entries", [])
+                for entry in entries:
+                    if not entry:
+                        continue
+                    dur = entry.get("duration")
+                    # Verificar que tenga duración válida y sea menor o igual al límite (10 min)
+                    if dur is not None and 10 <= dur <= max_duration:
+                        vid_id = entry.get("id")
+                        vid_url = f"https://www.youtube.com/watch?v={vid_id}" if vid_id else entry.get("url")
+                        return vid_url, entry.get("title"), dur
+            except Exception:
+                pass
+    return None, None, None
+
+def get_cached_audio(url, ffmpeg_path, js_runtimes, log_func=print, max_duration_sec=600):
+    url = url.strip() if url else ""
+    resolved_title = None
+
+    # Si la URL es una búsqueda (ytsearch) o texto plano (sin http), resolverla de forma segura
+    is_search = url.lower().startswith("ytsearch") or (not url.startswith("http://") and not url.startswith("https://"))
+    if is_search:
+        log_func(f"🔎 Buscando canción segura para: {url}")
+        resolved_url, search_title, dur = resolve_search_to_video_url(
+            url, max_duration=max_duration_sec, js_runtimes=js_runtimes, ffmpeg_path=ffmpeg_path
+        )
+        if not resolved_url:
+            raise Exception(f"No se encontró ninguna canción válida para '{url}' (todas duran más de {max_duration_sec // 60}m o no existen).")
+        mins = int(dur // 60)
+        secs = int(dur % 60)
+        log_func(f"🎯 Búsqueda encontrada: '{search_title}' ({mins}:{secs:02d}) -> {resolved_url}")
+        url = resolved_url
+        resolved_title = search_title
+    else:
+        url = sanitize_youtube_url(url)
+
     url_hash = hashlib.md5(url.encode()).hexdigest()
     cached_file = os.path.join(CACHE_FOLDER, f"{url_hash}.mp3")
     meta_path = os.path.join(CACHE_FOLDER, f"{url_hash}.json")
     
     if os.path.exists(cached_file) and os.path.exists(meta_path):
         try:
+            # Validar tamaño del archivo en caché (< 100MB) para evitar usar archivos corruptos gigantes
+            if os.path.getsize(cached_file) > 100 * 1024 * 1024:
+                raise Exception("Archivo en caché demasiado grande (>100MB), descartando.")
+                
             with open(meta_path, "r", encoding="utf-8") as f:
                 meta = json.load(f)
             log_func(f"⚡ [Caché] Reutilizando audio crudo para: {meta.get('title', 'Unknown')}")
             return cached_file, meta.get("title", "Unknown")
         except Exception as e:
-            log_func(f"⚠️ Caché corrupta, descargando de nuevo: {e}")
+            log_func(f"⚠️ Caché corrupta o inválida, descartando: {e}")
+            for f_path in [cached_file, meta_path]:
+                if os.path.exists(f_path):
+                    try:
+                        os.remove(f_path)
+                    except Exception:
+                        pass
             
     try:
         log_func(f"📥 Descargando audio original: {url}")
     except Exception:
         pass
+
+    def filter_duration_and_size(info_dict, *, incomplete):
+        dur = info_dict.get("duration")
+        if dur is not None and dur > max_duration_sec:
+            return f"Video demasiado largo ({int(dur)}s). Límite permitido: {max_duration_sec // 60} minutos."
+        filesize = info_dict.get("filesize") or info_dict.get("filesize_approx")
+        if filesize is not None and filesize > 100 * 1024 * 1024:
+            return "Archivo demasiado grande (>100MB)."
+        return None
 
     ydl_opts = {
         "format": "bestaudio/best",
@@ -325,6 +425,8 @@ def get_cached_audio(url, ffmpeg_path, js_runtimes, log_func=print):
         "no_warnings": True,
         "extract_flat": False,
         "noplaylist": True,
+        "match_filter": filter_duration_and_size,
+        "max_filesize": 100 * 1024 * 1024,
         "extractor_args": {"youtube": {"player_client": ["android", "web"]}}
     }
     if js_runtimes:
@@ -336,14 +438,22 @@ def get_cached_audio(url, ffmpeg_path, js_runtimes, log_func=print):
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(url, download=True)
         if not info:
-            raise Exception("No se pudo extraer información.")
+            raise Exception("No se pudo extraer información del video.")
+            
+        dur = info.get("duration")
+        if dur and dur > max_duration_sec:
+            raise Exception(f"El video dura {int(dur // 60)}m {int(dur % 60)}s. El límite máximo para canciones es de {max_duration_sec // 60} minutos.")
+            
         if 'entries' in info and len(info['entries']) > 0:
-            title = info['entries'][0].get("title", "Unknown")
+            valid_entries = [e for e in info['entries'] if e]
+            if not valid_entries:
+                raise Exception(f"No se encontró ningún video que cumpla el límite de duración (<{max_duration_sec // 60}m).")
+            title = valid_entries[0].get("title", resolved_title or "Unknown")
         else:
-            title = info.get("title", "Unknown")
+            title = info.get("title", resolved_title or "Unknown")
             
     if not os.path.exists(cached_file):
-        raise Exception("La descarga falló silenciosamente (puede que el video esté bloqueado o restringido por edad).")
+        raise Exception("La descarga no produjo archivo o fue descartada por superar los límites de duración/tamaño (máx 10m / 100MB).")
         
     with open(meta_path, "w", encoding="utf-8") as f:
         json.dump({"title": title}, f)
@@ -427,7 +537,10 @@ def process_single_task(task, folder_name, ffmpeg_path, js_runtimes, force_overw
         
         cancion = AudioSegment.from_file(filename_mp3)
         end_ms = start_ms + dur_ms if dur_ms > 0 else len(cancion)
-        if start_ms > 0 or dur_ms > 0: cancion = cancion[start_ms:end_ms]
+        if start_ms > 0 or dur_ms > 0:
+            cancion = cancion[start_ms:end_ms]
+        if len(cancion) == 0:
+            raise Exception(f"El intervalo de corte ({start_ms}ms a {end_ms}ms) no contiene audio o está fuera de la duración del video.")
         if speed > 1.0: cancion = speedup(cancion, playback_speed=speed)
         cancion = apply_anti_copyright_effects(cancion, pitch, bass, pan, pan_dinamico)
         
@@ -597,48 +710,58 @@ def process_tasks(folder_name, tasks, force_overwrite=False):
     failed_items = []
     all_results = []
     
-    ffmpeg_path = setup_ffmpeg()
-    js_runtimes = get_js_runtimes()
-        
-    valid_tasks = [t for t in tasks if t.get("url", "").strip()]
-    total_tasks = len(valid_tasks)
-
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
-        futures = {executor.submit(process_single_task, task, folder_name, ffmpeg_path, js_runtimes, force_overwrite): task for task in valid_tasks}
-        
-        pendientes = set(futures.keys())
-        while pendientes:
-            job_status["elapsed_seconds"] = round(time.time() - start_time, 1)
-            if job_status.get("abort_requested"):
-                add_log("🛑 --- PROCESAMIENTO DETENIDO ---")
-                for f in pendientes: f.cancel()
-                break
-                
-            hechos, pendientes = concurrent.futures.wait(pendientes, timeout=1.0, return_when=concurrent.futures.FIRST_COMPLETED)
+    try:
+        ffmpeg_path = setup_ffmpeg()
+        js_runtimes = get_js_runtimes()
             
-            for future in hechos:
-                res = future.result()
-                all_results.append(res)
-                if res["status"] == "success": success_count += 1
-                elif res["status"] == "skipped_existing": skipped_existing_count += 1
-                elif res["status"] == "error":
-                    error_count += 1
-                    failed_items.append({"url": res.get("url", ""), "error": res.get("error", ""), "task": res.get("task", {})})
+        valid_tasks = [t for t in tasks if t.get("url", "").strip()]
+        total_tasks = len(valid_tasks)
 
-    elapsed = round(time.time() - start_time, 1)
-    mins = int(elapsed // 60)
-    secs = int(elapsed % 60)
-    time_str = f"{mins}m {secs}s" if mins > 0 else f"{secs}s"
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+            futures = {executor.submit(process_single_task, task, folder_name, ffmpeg_path, js_runtimes, force_overwrite): task for task in valid_tasks}
+            
+            pendientes = set(futures.keys())
+            while pendientes:
+                job_status["elapsed_seconds"] = round(time.time() - start_time, 1)
+                if job_status.get("abort_requested"):
+                    add_log("🛑 --- PROCESAMIENTO DETENIDO ---")
+                    for f in pendientes: f.cancel()
+                    break
+                    
+                hechos, pendientes = concurrent.futures.wait(pendientes, timeout=1.0, return_when=concurrent.futures.FIRST_COMPLETED)
+                
+                for future in hechos:
+                    try:
+                        res = future.result()
+                    except Exception as f_err:
+                        res = {
+                            "status": "error",
+                            "error": str(f_err),
+                            "task": futures.get(future, {})
+                        }
+                    all_results.append(res)
+                    if res.get("status") == "success": success_count += 1
+                    elif res.get("status") == "skipped_existing": skipped_existing_count += 1
+                    elif res.get("status") == "error":
+                        error_count += 1
+                        failed_items.append({"url": res.get("url", ""), "error": res.get("error", ""), "task": res.get("task", {})})
 
-    add_log("--- RESUMEN DEL PROCESO ---")
-    add_log(f"Total: {total_tasks} | Correctas: {success_count} | Errores: {error_count} | Existentes omitidas: {skipped_existing_count}")
-    add_log(f"⏱️ Tiempo total del proceso: {time_str} ({elapsed}s)")
-    
-    job_status["is_processing"] = False
-    job_status["elapsed_seconds"] = elapsed
-    job_status["task_results"] = all_results
-    job_status["failed_items"] = [item["task"] for item in failed_items]
-    add_log("--- FINALIZADO ---")
+        elapsed = round(time.time() - start_time, 1)
+        mins = int(elapsed // 60)
+        secs = int(elapsed % 60)
+        time_str = f"{mins}m {secs}s" if mins > 0 else f"{secs}s"
+
+        add_log("--- RESUMEN DEL PROCESO ---")
+        add_log(f"Total: {total_tasks} | Correctas: {success_count} | Errores: {error_count} | Existentes omitidas: {skipped_existing_count}")
+        add_log(f"⏱️ Tiempo total del proceso: {time_str} ({elapsed}s)")
+    except Exception as batch_err:
+        add_log(f"❌ Error crítico en ejecución por lotes: {str(batch_err)}")
+    finally:
+        job_status["is_processing"] = False
+        job_status["elapsed_seconds"] = round(time.time() - start_time, 1)
+        job_status["task_results"] = all_results
+        job_status["failed_items"] = [item["task"] for item in failed_items]
+        add_log("--- FINALIZADO ---")
 
 @app.route("/")
 def index():

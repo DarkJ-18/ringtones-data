@@ -13,9 +13,9 @@ def run_command(cmd, cwd=None, hide_output=False):
     try:
         if sys.platform == "win32":
             # Usar shell en Windows para que reconozca los binarios globales
-            result = subprocess.run(cmd, cwd=cwd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            result = subprocess.run(cmd, cwd=cwd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
         else:
-            result = subprocess.run(cmd, cwd=cwd, shell=False, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            result = subprocess.run(cmd, cwd=cwd, shell=False, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
             
         if not hide_output and result.stdout:
             print_out(result.stdout)
