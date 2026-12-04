@@ -2749,5 +2749,285 @@
         "subtitle": "Circa Waves",
         "audioPath": "audios/circa-waves-t-shirt-weather.mp3",
         "posterPath": ""
+    },
+    {
+        "id": "394",
+        "title": "Somebody Told Me",
+        "subtitle": "The Killers",
+        "audioPath": "audios/the-killers-somebody-told-me.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "395",
+        "title": "No One Knows",
+        "subtitle": "Queens of the Stone Age",
+        "audioPath": "audios/queens-of-the-stone-age-no-one-knows.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "396",
+        "title": "Smooth Sailing",
+        "subtitle": "QOTSA",
+        "audioPath": "audios/qotsa-smooth-sailing.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "397",
+        "title": "Freak on a Leash",
+        "subtitle": "Korn",
+        "audioPath": "audios/korn-freak-on-a-leash.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "398",
+        "title": "Change (In the House of Flies)",
+        "subtitle": "Deftones",
+        "audioPath": "audios/deftones-change-in-the-house-of-flies.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "399",
+        "title": "My Own Summer (Shove It)",
+        "subtitle": "Deftones",
+        "audioPath": "audios/deftones-my-own-summer-shove-it.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "400",
+        "title": "Engel",
+        "subtitle": "Rammstein",
+        "audioPath": "audios/rammstein-engel.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "401",
+        "title": "What's My Age Again?",
+        "subtitle": "blink-182",
+        "audioPath": "audios/blink-182-whats-my-age-again.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "402",
+        "title": "Brain Stew",
+        "subtitle": "Green Day",
+        "audioPath": "audios/green-day-brain-stew.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "403",
+        "title": "Gossip",
+        "subtitle": "Måneskin",
+        "audioPath": "audios/mneskin-gossip.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "404",
+        "title": "Hysteria",
+        "subtitle": "Muse",
+        "audioPath": "audios/muse-hysteria.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "405",
+        "title": "My Hero",
+        "subtitle": "Foo Fighters",
+        "audioPath": "audios/foo-fighters-my-hero.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "406",
+        "title": "Lithium",
+        "subtitle": "Nirvana",
+        "audioPath": "audios/nirvana-lithium.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "407",
+        "title": "505",
+        "subtitle": "Arctic Monkeys",
+        "audioPath": "audios/arctic-monkeys-505.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "408",
+        "title": "Seek & Destroy",
+        "subtitle": "Metallica",
+        "audioPath": "audios/metallica-seek-destroy.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "409",
+        "title": "Black",
+        "subtitle": "Pearl Jam",
+        "audioPath": "audios/pearl-jam-black.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "410",
+        "title": "Welcome to the Jungle",
+        "subtitle": "Guns N' Roses",
+        "audioPath": "audios/guns-n-roses-welcome-to-the-jungle.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "411",
+        "title": "Somebody to Love",
+        "subtitle": "Queen",
+        "audioPath": "audios/queen-somebody-to-love.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "412",
+        "title": "Start Me Up",
+        "subtitle": "The Rolling Stones",
+        "audioPath": "audios/the-rolling-stones-start-me-up.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "413",
+        "title": "London Calling",
+        "subtitle": "The Clash",
+        "audioPath": "audios/the-clash-london-calling.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "414",
+        "title": "Just Like Heaven",
+        "subtitle": "The Cure",
+        "audioPath": "audios/the-cure-just-like-heaven.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "415",
+        "title": "Rock You Like a Hurricane",
+        "subtitle": "Scorpions",
+        "audioPath": "audios/scorpions-rock-you-like-a-hurricane.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "416",
+        "title": "Wanted Dead or Alive",
+        "subtitle": "Bon Jovi",
+        "audioPath": "audios/bon-jovi-wanted-dead-or-alive.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "417",
+        "title": "Sweet Emotion",
+        "subtitle": "Aerosmith",
+        "audioPath": "audios/aerosmith-sweet-emotion.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "418",
+        "title": "Before I Forget",
+        "subtitle": "Slipknot",
+        "audioPath": "audios/slipknot-before-i-forget.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "419",
+        "title": "DISCIPLE",
+        "subtitle": "The Warning",
+        "audioPath": "audios/the-warning-disciple.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "420",
+        "title": "Dance Macabre",
+        "subtitle": "Ghost",
+        "audioPath": "audios/ghost-dance-macabre.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "421",
+        "title": "Drown",
+        "subtitle": "Bring Me The Horizon",
+        "audioPath": "audios/bring-me-the-horizon-drown.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "422",
+        "title": "Numb",
+        "subtitle": "Linkin Park",
+        "audioPath": "audios/linkin-park-numb.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "423",
+        "title": "Aerials",
+        "subtitle": "System Of A Down",
+        "audioPath": "audios/system-of-a-down-aerials.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "424",
+        "title": "Self Esteem",
+        "subtitle": "The Offspring",
+        "audioPath": "audios/the-offspring-self-esteem.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "425",
+        "title": "Holiday",
+        "subtitle": "Turnstile",
+        "audioPath": "audios/turnstile-holiday.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "426",
+        "title": "Dirty Deeds Done Dirt Cheap",
+        "subtitle": "AC/DC",
+        "audioPath": "audios/acdc-dirty-deeds-done-dirt-cheap.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "427",
+        "title": "Wish You Were Here",
+        "subtitle": "Pink Floyd",
+        "audioPath": "audios/pink-floyd-wish-you-were-here.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "428",
+        "title": "Hard Times",
+        "subtitle": "Paramore",
+        "audioPath": "audios/paramore-hard-times.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "429",
+        "title": "Stairway to Heaven",
+        "subtitle": "Led Zeppelin",
+        "audioPath": "audios/led-zeppelin-stairway-to-heaven.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "430",
+        "title": "Under the Bridge",
+        "subtitle": "Red Hot Chili Peppers",
+        "audioPath": "audios/red-hot-chili-peppers-under-the-bridge.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "431",
+        "title": "Hey Jude",
+        "subtitle": "The Beatles",
+        "audioPath": "audios/the-beatles-hey-jude.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "432",
+        "title": "Where the Streets Have No Name",
+        "subtitle": "U2",
+        "audioPath": "audios/u2-where-the-streets-have-no-name.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "433",
+        "title": "War Pigs",
+        "subtitle": "Black Sabbath",
+        "audioPath": "audios/black-sabbath-war-pigs.mp3",
+        "posterPath": ""
     }
 ]
