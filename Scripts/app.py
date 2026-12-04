@@ -423,11 +423,11 @@ def get_cached_audio(url, ffmpeg_path, js_runtimes, log_func=print, max_duration
         "outtmpl": {"default": os.path.join(CACHE_FOLDER, f"{url_hash}.%(ext)s")},
         "quiet": True,
         "no_warnings": True,
+        "color": "no_color",
         "extract_flat": False,
         "noplaylist": True,
         "match_filter": filter_duration_and_size,
         "max_filesize": 100 * 1024 * 1024,
-        "extractor_args": {"youtube": {"player_client": ["android", "web"]}}
     }
     if js_runtimes:
         ydl_opts["js_runtimes"] = js_runtimes
