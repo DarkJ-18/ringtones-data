@@ -2161,5 +2161,243 @@
         "subtitle": "Whitney Houston",
         "audioPath": "audios/whitney-houston-i-have-nothing.mp3",
         "posterPath": ""
+    },
+    {
+        "id": "310",
+        "title": "Sympathy is a knife",
+        "subtitle": "Charli xcx",
+        "audioPath": "audios/charli-xcx-sympathy-is-a-knife.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "311",
+        "title": "L'AMOUR DE MA VIE",
+        "subtitle": "Billie Eilish",
+        "audioPath": "audios/billie-eilish-lamour-de-ma-vie.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "312",
+        "title": "Short n' Sweet",
+        "subtitle": "Sabrina Carpenter",
+        "audioPath": "audios/sabrina-carpenter-short-n-sweet.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "313",
+        "title": "Femininomenon",
+        "subtitle": "Chappell Roan",
+        "audioPath": "audios/chappell-roan-femininomenon.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "314",
+        "title": "supernatural",
+        "subtitle": "Ariana Grande",
+        "audioPath": "audios/ariana-grande-supernatural.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "315",
+        "title": "Hallucinate",
+        "subtitle": "Dua Lipa",
+        "audioPath": "audios/dua-lipa-hallucinate.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "316",
+        "title": "Timeless",
+        "subtitle": "The Weeknd",
+        "audioPath": "audios/the-weeknd-timeless.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "317",
+        "title": "traitor",
+        "subtitle": "Olivia Rodrigo",
+        "audioPath": "audios/olivia-rodrigo-traitor.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "318",
+        "title": "Applause",
+        "subtitle": "Lady Gaga",
+        "audioPath": "audios/lady-gaga-applause.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "319",
+        "title": "TEXAS HOLD 'EM",
+        "subtitle": "Beyoncé",
+        "audioPath": "audios/beyonce-texas-hold-em.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "320",
+        "title": "Slave 4 U",
+        "subtitle": "Britney Spears",
+        "audioPath": "audios/britney-spears-slave-4-u.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "321",
+        "title": "Into the Groove",
+        "subtitle": "Madonna",
+        "audioPath": "audios/madonna-into-the-groove.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "322",
+        "title": "The Way You Make Me Feel",
+        "subtitle": "Michael Jackson",
+        "audioPath": "audios/michael-jackson-the-way-you-make-me-feel.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "323",
+        "title": "Kiss",
+        "subtitle": "Prince",
+        "audioPath": "audios/prince-kiss.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "324",
+        "title": "Super Trouper",
+        "subtitle": "ABBA",
+        "audioPath": "audios/abba-super-trouper.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "325",
+        "title": "So Emotional",
+        "subtitle": "Whitney Houston",
+        "audioPath": "audios/whitney-houston-so-emotional.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "326",
+        "title": "Father Figure",
+        "subtitle": "George Michael",
+        "audioPath": "audios/george-michael-father-figure.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "327",
+        "title": "Money Changes Everything",
+        "subtitle": "Cyndi Lauper",
+        "audioPath": "audios/cyndi-lauper-money-changes-everything.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "328",
+        "title": "Love at First Sight",
+        "subtitle": "Kylie Minogue",
+        "audioPath": "audios/kylie-minogue-love-at-first-sight.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "329",
+        "title": "Last Friday Night (T.G.I.F.)",
+        "subtitle": "Katy Perry",
+        "audioPath": "audios/katy-perry-last-friday-night-t.g.i.f..mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "330",
+        "title": "Leave The Door Open",
+        "subtitle": "Bruno Mars",
+        "audioPath": "audios/bruno-mars-leave-the-door-open.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "331",
+        "title": "Castle on the Hill",
+        "subtitle": "Ed Sheeran",
+        "audioPath": "audios/ed-sheeran-castle-on-the-hill.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "332",
+        "title": "Chasing Pavements",
+        "subtitle": "Adele",
+        "audioPath": "audios/adele-chasing-pavements.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "333",
+        "title": "Used to Be Young",
+        "subtitle": "Miley Cyrus",
+        "audioPath": "audios/miley-cyrus-used-to-be-young.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "334",
+        "title": "Paradise",
+        "subtitle": "Coldplay",
+        "audioPath": "audios/coldplay-paradise.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "335",
+        "title": "Waka Waka (This Time for Africa)",
+        "subtitle": "Shakira",
+        "audioPath": "audios/shakira-waka-waka-this-time-for-africa.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "336",
+        "title": "Misery",
+        "subtitle": "Maroon 5",
+        "audioPath": "audios/maroon-5-misery.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "337",
+        "title": "Drag Me Down",
+        "subtitle": "One Direction",
+        "audioPath": "audios/one-direction-drag-me-down.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "338",
+        "title": "Larger Than Life",
+        "subtitle": "Backstreet Boys",
+        "audioPath": "audios/backstreet-boys-larger-than-life.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "339",
+        "title": "2 Become 1",
+        "subtitle": "Spice Girls",
+        "audioPath": "audios/spice-girls-2-become-1.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "340",
+        "title": "Woman",
+        "subtitle": "Doja Cat",
+        "audioPath": "audios/doja-cat-woman.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "341",
+        "title": "run for the hills",
+        "subtitle": "Tate McRae",
+        "audioPath": "audios/tate-mcrae-run-for-the-hills.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "342",
+        "title": "Risk",
+        "subtitle": "Gracie Abrams",
+        "audioPath": "audios/gracie-abrams-risk.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "343",
+        "title": "In the Stars",
+        "subtitle": "Benson Boone",
+        "audioPath": "audios/benson-boone-in-the-stars.mp3",
+        "posterPath": ""
     }
 ]
