@@ -2784,5 +2784,110 @@
         "subtitle": "John R. Miller",
         "audioPath": "audios/john-r.-miller-shenandoah-shakedown.mp3",
         "posterPath": ""
+    },
+    {
+        "id": "399",
+        "title": "Revival",
+        "subtitle": "Zach Bryan",
+        "audioPath": "audios/zach-bryan-revival.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "400",
+        "title": "Thirteen Silver Dollars",
+        "subtitle": "Colter Wall",
+        "audioPath": "audios/colter-wall-thirteen-silver-dollars.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "401",
+        "title": "All Your'n",
+        "subtitle": "Tyler Childers",
+        "audioPath": "audios/tyler-childers-all-yourn.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "402",
+        "title": "Breakers Roar",
+        "subtitle": "Sturgill Simpson",
+        "audioPath": "audios/sturgill-simpson-breakers-roar.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "403",
+        "title": "Jamestown Ferry",
+        "subtitle": "Charley Crockett",
+        "audioPath": "audios/charley-crockett-jamestown-ferry.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "404",
+        "title": "American Dreaming",
+        "subtitle": "Sierra Ferrell",
+        "audioPath": "audios/sierra-ferrell-american-dreaming.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "405",
+        "title": "The Housefire",
+        "subtitle": "Turnpike Troubadours",
+        "audioPath": "audios/turnpike-troubadours-the-housefire.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "406",
+        "title": "Broken Window Serenade",
+        "subtitle": "Whiskey Myers",
+        "audioPath": "audios/whiskey-myers-broken-window-serenade.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "407",
+        "title": "Mammas Don't Let Your Babies Grow Up to Be Cowboys",
+        "subtitle": "Waylon Jennings",
+        "audioPath": "audios/waylon-jennings-mammas-dont-let-your-babies-grow-up-to-be-cowboys.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "408",
+        "title": "Hippies and Cowboys",
+        "subtitle": "Cody Jinks",
+        "audioPath": "audios/cody-jinks-hippies-and-cowboys.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "409",
+        "title": "I Saw the Light",
+        "subtitle": "Hank Williams",
+        "audioPath": "audios/hank-williams-i-saw-the-light.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "410",
+        "title": "Blue Eyes Crying in the Rain",
+        "subtitle": "Willie Nelson",
+        "audioPath": "audios/willie-nelson-blue-eyes-crying-in-the-rain.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "411",
+        "title": "Silver Wings",
+        "subtitle": "Merle Haggard",
+        "audioPath": "audios/merle-haggard-silver-wings.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "412",
+        "title": "Guitars, Cadillacs",
+        "subtitle": "Dwight Yoakam",
+        "audioPath": "audios/dwight-yoakam-guitars-cadillacs.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "413",
+        "title": "That's the Way That the World Goes 'Round",
+        "subtitle": "John Prine",
+        "audioPath": "audios/john-prine-thats-the-way-that-the-world-goes-round.mp3",
+        "posterPath": ""
     }
 ]
