@@ -593,5 +593,271 @@
         "subtitle": "Julian Oro Duro",
         "audioPath": "audios/julian-oro-duro-la-cabana.mp3",
         "posterPath": ""
+    },
+    {
+        "id": "86",
+        "title": "Es Cosa de Él",
+        "subtitle": "Miriam Cruz",
+        "audioPath": "audios/miriam-cruz-es-cosa-de-el.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "87",
+        "title": "Cosa de Él",
+        "subtitle": "Miriam Cruz",
+        "audioPath": "audios/miriam-cruz-cosa-de-el.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "88",
+        "title": "No Te Vayas",
+        "subtitle": "Divas by Jiménez",
+        "audioPath": "audios/divas-by-jimenez-no-te-vayas.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "89",
+        "title": "La Carnavalera",
+        "subtitle": "Miriam Cruz",
+        "audioPath": "audios/miriam-cruz-la-carnavalera.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "90",
+        "title": "Me Voy",
+        "subtitle": "Héctor Acosta El Torito",
+        "audioPath": "audios/hector-acosta-el-torito-me-voy.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "91",
+        "title": "Sin Perdón",
+        "subtitle": "Héctor Acosta El Torito",
+        "audioPath": "audios/hector-acosta-el-torito-sin-perdon.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "92",
+        "title": "Loca Conmigo",
+        "subtitle": "Héctor Acosta El Torito",
+        "audioPath": "audios/hector-acosta-el-torito-loca-conmigo.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "93",
+        "title": "Beso a Beso",
+        "subtitle": "Toño Rosario",
+        "audioPath": "audios/tono-rosario-beso-a-beso.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "94",
+        "title": "Jenny",
+        "subtitle": "Toño Rosario",
+        "audioPath": "audios/tono-rosario-jenny.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "95",
+        "title": "Resistiré",
+        "subtitle": "Toño Rosario",
+        "audioPath": "audios/tono-rosario-resistire.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "96",
+        "title": "Merenguero Hasta la Tambora",
+        "subtitle": "Johnny Ventura",
+        "audioPath": "audios/johnny-ventura-merenguero-hasta-la-tambora.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "97",
+        "title": "Pitaste",
+        "subtitle": "Johnny Ventura",
+        "audioPath": "audios/johnny-ventura-pitaste.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "98",
+        "title": "El Jardinero",
+        "subtitle": "Wilfrido Vargas",
+        "audioPath": "audios/wilfrido-vargas-el-jardinero.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "99",
+        "title": "Tabaco y Ron",
+        "subtitle": "Fernando Villalona",
+        "audioPath": "audios/fernando-villalona-tabaco-y-ron.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "100",
+        "title": "Musicólogo",
+        "subtitle": "Fernando Villalona",
+        "audioPath": "audios/fernando-villalona-musicologo.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "101",
+        "title": "Las Avispas",
+        "subtitle": "Juan Luis Guerra",
+        "audioPath": "audios/juan-luis-guerra-las-avispas.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "102",
+        "title": "Rosalía",
+        "subtitle": "Juan Luis Guerra",
+        "audioPath": "audios/juan-luis-guerra-rosalia.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "103",
+        "title": "Rompe Cintura",
+        "subtitle": "Los Hermanos Rosario",
+        "audioPath": "audios/los-hermanos-rosario-rompe-cintura.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "104",
+        "title": "El Lápiz",
+        "subtitle": "Los Hermanos Rosario",
+        "audioPath": "audios/los-hermanos-rosario-el-lapiz.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "105",
+        "title": "Madre Mía",
+        "subtitle": "Sergio Vargas",
+        "audioPath": "audios/sergio-vargas-madre-mia.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "106",
+        "title": "Demasiado Niña",
+        "subtitle": "Eddy Herrera",
+        "audioPath": "audios/eddy-herrera-demasiado-nina.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "107",
+        "title": "Tú Eres Ajena",
+        "subtitle": "Eddy Herrera",
+        "audioPath": "audios/eddy-herrera-tu-eres-ajena.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "108",
+        "title": "Buscando Tus Besos",
+        "subtitle": "Rubby Pérez",
+        "audioPath": "audios/rubby-perez-buscando-tus-besos.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "109",
+        "title": "Sobreviviré",
+        "subtitle": "Rubby Pérez",
+        "audioPath": "audios/rubby-perez-sobrevivire.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "110",
+        "title": "Basta Ya",
+        "subtitle": "Olga Tañón",
+        "audioPath": "audios/olga-tanon-basta-ya.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "111",
+        "title": "Luna Llena",
+        "subtitle": "Elvis Crespo",
+        "audioPath": "audios/elvis-crespo-luna-llena.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "112",
+        "title": "25 Horas",
+        "subtitle": "Proyecto Uno",
+        "audioPath": "audios/proyecto-uno-25-horas.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "113",
+        "title": "Linda Eh",
+        "subtitle": "Grupo Manía",
+        "audioPath": "audios/grupo-mania-linda-eh.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "114",
+        "title": "Como un Trueno",
+        "subtitle": "Ilegales",
+        "audioPath": "audios/ilegales-como-un-trueno.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "115",
+        "title": "Nació Varón",
+        "subtitle": "Cuco Valoy",
+        "audioPath": "audios/cuco-valoy-nacio-varon.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "116",
+        "title": "A Palo Limpio",
+        "subtitle": "Kinito Méndez",
+        "audioPath": "audios/kinito-mendez-a-palo-limpio.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "117",
+        "title": "Que Vuelva",
+        "subtitle": "Alex Bueno",
+        "audioPath": "audios/alex-bueno-que-vuelva.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "118",
+        "title": "Me Tienes Loco",
+        "subtitle": "La Banda Gorda",
+        "audioPath": "audios/la-banda-gorda-me-tienes-loco.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "119",
+        "title": "Comején",
+        "subtitle": "Wilfrido Vargas",
+        "audioPath": "audios/wilfrido-vargas-comejen.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "120",
+        "title": "Dile",
+        "subtitle": "Sergio Vargas",
+        "audioPath": "audios/sergio-vargas-dile.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "121",
+        "title": "Entre Tu Cuerpo y el Mío",
+        "subtitle": "Milly Quezada",
+        "audioPath": "audios/milly-quezada-entre-tu-cuerpo-y-el-mio.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "122",
+        "title": "A Pedir Su Mano",
+        "subtitle": "Juan Luis Guerra",
+        "audioPath": "audios/juan-luis-guerra-a-pedir-su-mano.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "123",
+        "title": "Sabores",
+        "subtitle": "Manny Cruz",
+        "audioPath": "audios/manny-cruz-sabores.mp3",
+        "posterPath": ""
     }
 ]
