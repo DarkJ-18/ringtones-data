@@ -2350,5 +2350,103 @@
         "subtitle": "21 Savage",
         "audioPath": "audios/21-savage-nee-nah.mp3",
         "posterPath": ""
+    },
+    {
+        "id": "329",
+        "title": "Denial Is a River",
+        "subtitle": "Doechii",
+        "audioPath": "audios/doechii-denial-is-a-river.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "330",
+        "title": "Luther",
+        "subtitle": "Kendrick Lamar",
+        "audioPath": "audios/kendrick-lamar-luther.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "331",
+        "title": "Sticky",
+        "subtitle": "Tyler, The Creator",
+        "audioPath": "audios/tyler-the-creator-sticky.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "332",
+        "title": "Nokia",
+        "subtitle": "Drake",
+        "audioPath": "audios/drake-nokia.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "333",
+        "title": "We Don't Trust You",
+        "subtitle": "Future",
+        "audioPath": "audios/future-we-dont-trust-you.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "334",
+        "title": "Glock in My Lap",
+        "subtitle": "21 Savage",
+        "audioPath": "audios/21-savage-glock-in-my-lap.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "335",
+        "title": "Ni**as in Paris",
+        "subtitle": "Kanye West",
+        "audioPath": "audios/kanye-west-nias-in-paris.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "336",
+        "title": "Rap God",
+        "subtitle": "Eminem",
+        "audioPath": "audios/eminem-rap-god.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "337",
+        "title": "Patiently Waiting",
+        "subtitle": "50 Cent",
+        "audioPath": "audios/50-cent-patiently-waiting.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "338",
+        "title": "Hail Mary",
+        "subtitle": "2Pac",
+        "audioPath": "audios/2pac-hail-mary.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "339",
+        "title": "Gimme the Loot",
+        "subtitle": "The Notorious B.I.G.",
+        "audioPath": "audios/the-notorious-b.i.g.-gimme-the-loot.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "340",
+        "title": "Lodi Dodi",
+        "subtitle": "Snoop Dogg",
+        "audioPath": "audios/snoop-dogg-lodi-dodi.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "341",
+        "title": "One Mic",
+        "subtitle": "Nas",
+        "audioPath": "audios/nas-one-mic.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "342",
+        "title": "Power Trip",
+        "subtitle": "J. Cole",
+        "audioPath": "audios/j.-cole-power-trip.mp3",
+        "posterPath": ""
     }
 ]
