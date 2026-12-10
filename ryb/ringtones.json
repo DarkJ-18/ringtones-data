@@ -1986,5 +1986,229 @@
         "subtitle": "Zhané",
         "audioPath": "audios/zhane-hey-mr.-d.j..mp3",
         "posterPath": ""
+    },
+    {
+        "id": "290",
+        "title": "Drew Barrymore",
+        "subtitle": "SZA",
+        "audioPath": "audios/sza-drew-barrymore.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "291",
+        "title": "Novacane",
+        "subtitle": "Frank Ocean",
+        "audioPath": "audios/frank-ocean-novacane.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "292",
+        "title": "Love On Top",
+        "subtitle": "Beyoncé",
+        "audioPath": "audios/beyonce-love-on-top.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "293",
+        "title": "OMG",
+        "subtitle": "Usher",
+        "audioPath": "audios/usher-omg.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "294",
+        "title": "Loyal",
+        "subtitle": "Chris Brown",
+        "audioPath": "audios/chris-brown-loyal.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "295",
+        "title": "Girl on Fire",
+        "subtitle": "Alicia Keys",
+        "audioPath": "audios/alicia-keys-girl-on-fire.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "296",
+        "title": "Suit & Tie",
+        "subtitle": "Justin Timberlake",
+        "audioPath": "audios/justin-timberlake-suit-tie.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "297",
+        "title": "Locked Out of Heaven",
+        "subtitle": "Bruno Mars",
+        "audioPath": "audios/bruno-mars-locked-out-of-heaven.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "298",
+        "title": "Crew",
+        "subtitle": "Brent Faiyaz",
+        "audioPath": "audios/brent-faiyaz-crew.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "299",
+        "title": "Session 32",
+        "subtitle": "Summer Walker",
+        "audioPath": "audios/summer-walker-session-32.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "300",
+        "title": "Best Part",
+        "subtitle": "Daniel Caesar",
+        "audioPath": "audios/daniel-caesar-best-part.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "301",
+        "title": "How Many Drinks?",
+        "subtitle": "Miguel",
+        "audioPath": "audios/miguel-how-many-drinks.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "302",
+        "title": "Closer",
+        "subtitle": "Ne-Yo",
+        "audioPath": "audios/ne-yo-closer.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "303",
+        "title": "Emotions",
+        "subtitle": "Mariah Carey",
+        "audioPath": "audios/mariah-carey-emotions.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "304",
+        "title": "Creep",
+        "subtitle": "TLC",
+        "audioPath": "audios/tlc-creep.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "305",
+        "title": "Everything Is Everything",
+        "subtitle": "Lauryn Hill",
+        "audioPath": "audios/lauryn-hill-everything-is-everything.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "306",
+        "title": "More Than a Woman",
+        "subtitle": "Aaliyah",
+        "audioPath": "audios/aaliyah-more-than-a-woman.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "307",
+        "title": "Bag Lady",
+        "subtitle": "Erykah Badu",
+        "audioPath": "audios/erykah-badu-bag-lady.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "308",
+        "title": "Lady",
+        "subtitle": "D'Angelo",
+        "audioPath": "audios/dangelo-lady.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "309",
+        "title": "Ain't No Mountain High Enough",
+        "subtitle": "Marvin Gaye",
+        "audioPath": "audios/marvin-gaye-aint-no-mountain-high-enough.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "310",
+        "title": "Signed, Sealed, Delivered I'm Yours",
+        "subtitle": "Stevie Wonder",
+        "audioPath": "audios/stevie-wonder-signed-sealed-delivered-im-yours.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "311",
+        "title": "Chain of Fools",
+        "subtitle": "Aretha Franklin",
+        "audioPath": "audios/aretha-franklin-chain-of-fools.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "312",
+        "title": "Tired of Being Alone",
+        "subtitle": "Al Green",
+        "audioPath": "audios/al-green-tired-of-being-alone.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "313",
+        "title": "Lovely Day",
+        "subtitle": "Bill Withers",
+        "audioPath": "audios/bill-withers-lovely-day.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "314",
+        "title": "No Ordinary Love",
+        "subtitle": "Sade",
+        "audioPath": "audios/sade-no-ordinary-love.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "315",
+        "title": "Essence",
+        "subtitle": "Tems",
+        "audioPath": "audios/tems-essence.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "316",
+        "title": "ART",
+        "subtitle": "Tyla",
+        "audioPath": "audios/tyla-art.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "317",
+        "title": "Honey",
+        "subtitle": "Kehlani",
+        "audioPath": "audios/kehlani-honey.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "318",
+        "title": "Hard Place",
+        "subtitle": "H.E.R.",
+        "audioPath": "audios/h.e.r.-hard-place.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "319",
+        "title": "None of Your Concern",
+        "subtitle": "Jhené Aiko",
+        "audioPath": "audios/jhene-aiko-none-of-your-concern.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "320",
+        "title": "Igual Que Un Ángel",
+        "subtitle": "Kali Uchis",
+        "audioPath": "audios/kali-uchis-igual-que-un-angel.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "321",
+        "title": "Dark Red",
+        "subtitle": "Steve Lacy",
+        "audioPath": "audios/steve-lacy-dark-red.mp3",
+        "posterPath": ""
     }
 ]
