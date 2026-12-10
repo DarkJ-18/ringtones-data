@@ -1,0 +1,7 @@
+{
+  "bucket_name": "music-tones-cdn",
+  "endpoint_url": "https://cc43032693b5c988e6a1139cc8dc21f6.r2.cloudflarestorage.com",
+  "access_key_id": "",
+  "secret_access_key": "",
+  "public_base_url": "https://music-tones-cdn.tonedynamics25.workers.dev"
+}

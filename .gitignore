@@ -6,4 +6,6 @@ temp_previews/
 raw_cache/
 profiles.json
 Scripts/config.py
+Scripts/r2_config.json
+.env
 .agents/

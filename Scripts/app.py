@@ -871,67 +871,106 @@ def git_sync_api():
 
 # --- ENDPOINTS GESTOR DE CATÁLOGO / CANCIONES ---
 
-CDN_REPO_BASE = "https://cdn.jsdelivr.net/gh/DeliaDevS2/ringtones-data@main"
+CDN_REPO_BASE = "https://music-tones-cdn.tonedynamics25.workers.dev"
+
+def _get_r2_keys_safe(safe_folder):
+    try:
+        import subir_r2
+        if subir_r2.is_r2_configured():
+            return subir_r2.list_bucket_objects(prefix=safe_folder), True
+    except Exception as e:
+        add_log(f"⚠️ No se pudo consultar R2 para {safe_folder}: {e}")
+    return {}, False
 
 @app.route("/api/catalog/<folder>", methods=["GET"])
 def get_catalog_songs(folder):
     safe_folder = re.sub(r'[^a-zA-Z0-9_\-]', '', folder).strip()
     if not safe_folder:
         return jsonify({"error": "Carpeta inválida"}), 400
-        
+
+    source_mode = (request.args.get("source") or "local").strip().lower()
     folder_dir = os.path.join(base_dir, safe_folder)
-    if not os.path.isdir(folder_dir):
+    if not os.path.isdir(folder_dir) and source_mode != "cloud":
         return jsonify({"error": f"La carpeta '{safe_folder}' no existe."}), 404
-        
-    json_path = os.path.join(folder_dir, "ringtones.json")
-    if not os.path.isfile(json_path):
-        return jsonify({"folder": safe_folder, "songs": [], "has_json": False})
-        
-    with db_lock:
+
+    r2_objects, r2_enabled = _get_r2_keys_safe(safe_folder)
+    songs = []
+    has_json = False
+
+    if source_mode == "cloud":
+        import requests
+        cloud_json_url = f"{CDN_REPO_BASE}/{safe_folder}/ringtones.json?t={int(time.time() * 1000)}"
         try:
-            with open(json_path, "r", encoding="utf-8-sig") as f:
-                content = f.read().strip()
-                songs = json.loads(content) if content else []
+            resp = requests.get(cloud_json_url, timeout=12)
+            if resp.status_code == 404:
+                return jsonify({"folder": safe_folder, "songs": [], "has_json": False, "source": "cloud", "r2_enabled": r2_enabled})
+            resp.raise_for_status()
+            songs = resp.json() if resp.text.strip() else []
+            has_json = True
         except Exception as e:
-            return jsonify({"error": f"Error leyendo ringtones.json: {str(e)}", "songs": []}), 500
+            return jsonify({"error": f"Error leyendo catálogo en la nube R2: {str(e)}", "songs": []}), 502
+    else:
+        json_path = os.path.join(folder_dir, "ringtones.json")
+        if not os.path.isfile(json_path):
+            return jsonify({"folder": safe_folder, "songs": [], "has_json": False, "source": "local", "r2_enabled": r2_enabled})
+        with db_lock:
+            try:
+                with open(json_path, "r", encoding="utf-8-sig") as f:
+                    content = f.read().strip()
+                    songs = json.loads(content) if content else []
+                    has_json = True
+            except Exception as e:
+                return jsonify({"error": f"Error leyendo ringtones.json: {str(e)}", "songs": []}), 500
 
     enriched = []
     for item in songs:
         song_id = str(item.get("id", ""))
         audio_rel = item.get("audioPath", "")
         poster_rel = item.get("posterPath", "")
-        
-        # 1. Comprobar existencia física local
-        audio_full = os.path.join(folder_dir, audio_rel.replace("/", os.sep)) if audio_rel else ""
-        poster_full = os.path.join(folder_dir, poster_rel.replace("/", os.sep)) if poster_rel else ""
-        
+        audio_rel_clean = audio_rel.split("?", 1)[0]
+        poster_rel_clean = poster_rel.split("?", 1)[0]
+
+        audio_full = os.path.join(folder_dir, audio_rel_clean.replace("/", os.sep)) if audio_rel_clean else ""
+        poster_full = os.path.join(folder_dir, poster_rel_clean.replace("/", os.sep)) if poster_rel_clean else ""
+
         has_local_audio = bool(audio_full and os.path.isfile(audio_full))
         has_local_poster = bool(poster_full and os.path.isfile(poster_full))
-        
-        # 2. URLs de audio e imagen (Fallback transparente a CDN si no está en local)
-        if has_local_audio:
-            audio_url = f"/api/media/{safe_folder}/{audio_rel}"
-            audio_source = "local"
-            audio_size_kb = round(os.path.getsize(audio_full) / 1024, 1)
-        elif audio_rel:
-            audio_url = f"{CDN_REPO_BASE}/{safe_folder}/{audio_rel}"
-            audio_source = "cdn"
-            audio_size_kb = 0
-        else:
-            audio_url = ""
-            audio_source = "none"
-            audio_size_kb = 0
 
-        if has_local_poster:
-            poster_url = f"/api/media/{safe_folder}/{poster_rel}"
-            poster_source = "local"
-        elif poster_rel:
-            poster_url = f"{CDN_REPO_BASE}/{safe_folder}/{poster_rel}"
-            poster_source = "cdn"
+        r2_audio_key = f"{safe_folder}/{audio_rel_clean}".replace("\\", "/").lstrip("/") if audio_rel_clean else ""
+        r2_poster_key = f"{safe_folder}/{poster_rel_clean}".replace("\\", "/").lstrip("/") if poster_rel_clean else ""
+        in_r2_audio = (r2_audio_key in r2_objects) if r2_enabled else None
+        in_r2_poster = (r2_poster_key in r2_objects) if (r2_enabled and poster_rel_clean) else None
+
+        if source_mode == "cloud":
+            audio_url = f"{CDN_REPO_BASE}/{safe_folder}/{audio_rel}" if audio_rel else ""
+            audio_source = "cdn" if audio_url else "none"
+            audio_size_kb = round(r2_objects[r2_audio_key]["size"] / 1024, 1) if (r2_enabled and r2_audio_key in r2_objects) else (round(os.path.getsize(audio_full) / 1024, 1) if has_local_audio else 0)
+            poster_url = f"{CDN_REPO_BASE}/{safe_folder}/{poster_rel}" if poster_rel else ""
+            poster_source = "cdn" if poster_url else "none"
         else:
-            poster_url = ""
-            poster_source = "none"
-        
+            if has_local_audio:
+                audio_url = f"/api/media/{safe_folder}/{audio_rel}"
+                audio_source = "local"
+                audio_size_kb = round(os.path.getsize(audio_full) / 1024, 1)
+            elif audio_rel:
+                audio_url = f"{CDN_REPO_BASE}/{safe_folder}/{audio_rel}"
+                audio_source = "cdn"
+                audio_size_kb = 0
+            else:
+                audio_url = ""
+                audio_source = "none"
+                audio_size_kb = 0
+
+            if has_local_poster:
+                poster_url = f"/api/media/{safe_folder}/{poster_rel}"
+                poster_source = "local"
+            elif poster_rel:
+                poster_url = f"{CDN_REPO_BASE}/{safe_folder}/{poster_rel}"
+                poster_source = "cdn"
+            else:
+                poster_url = ""
+                poster_source = "none"
+
         enriched.append({
             "id": song_id,
             "title": item.get("title", ""),
@@ -944,12 +983,22 @@ def get_catalog_songs(folder):
             "has_poster": bool(poster_url),
             "has_local_poster": has_local_poster,
             "poster_source": poster_source,
+            "in_r2": in_r2_audio,
+            "in_r2_poster": in_r2_poster,
+            "r2_enabled": r2_enabled,
             "audio_size_kb": audio_size_kb,
             "audio_url": audio_url,
             "poster_url": poster_url
         })
 
-    return jsonify({"folder": safe_folder, "songs": enriched, "has_json": True, "total": len(enriched)})
+    return jsonify({
+        "folder": safe_folder,
+        "songs": enriched,
+        "has_json": has_json,
+        "total": len(enriched),
+        "source": source_mode,
+        "r2_enabled": r2_enabled
+    })
 
 @app.route("/api/media/<folder>/<path:filename>")
 def serve_media(folder, filename):
@@ -1020,7 +1069,7 @@ def edit_catalog_song(folder, song_id):
                 img_path = os.path.join(images_dir, img_name)
                 with open(img_path, "wb") as f_img:
                     f_img.write(img_bytes)
-                target_song["posterPath"] = f"images/{img_name}"
+                target_song["posterPath"] = f"images/{img_name}?v={int(time.time())}"
             except Exception as e:
                 add_log(f"⚠️ Error actualizando imagen: {e}")
 
@@ -1030,6 +1079,19 @@ def edit_catalog_song(folder, song_id):
                 json.dump(songs, f, indent=4, ensure_ascii=False)
         except Exception as e:
             return jsonify({"error": f"Error guardando cambios: {str(e)}"}), 500
+
+    # Sincronizar cambios en Cloudflare R2 si está configurado
+    try:
+        import subir_r2
+        if subir_r2.is_r2_configured():
+            subir_r2.upload_single_file(json_path, f"{safe_folder}/ringtones.json")
+            if target_song.get("posterPath") and not remove_image:
+                poster_clean = target_song["posterPath"].split("?", 1)[0]
+                p_local = os.path.join(folder_dir, poster_clean.replace("/", os.sep))
+                if os.path.isfile(p_local):
+                    subir_r2.upload_single_file(p_local, f"{safe_folder}/{poster_clean}")
+    except Exception as e:
+        add_log(f"⚠️ Error sincronizando edición en R2: {e}")
 
     return jsonify({"success": True, "song": target_song})
 
@@ -1071,7 +1133,7 @@ def delete_catalog_song(folder, song_id):
         deleted_audio = False
         deleted_poster = False
         if delete_files:
-            audio_rel = target_song.get("audioPath", "")
+            audio_rel = target_song.get("audioPath", "").split("?", 1)[0]
             if audio_rel:
                 audio_full = os.path.join(folder_dir, audio_rel.replace("/", os.sep))
                 if os.path.isfile(audio_full):
@@ -1081,7 +1143,7 @@ def delete_catalog_song(folder, song_id):
                     except Exception as e:
                         add_log(f"⚠️ No se pudo eliminar archivo de audio: {e}")
 
-            poster_rel = target_song.get("posterPath", "")
+            poster_rel = target_song.get("posterPath", "").split("?", 1)[0]
             if poster_rel:
                 poster_full = os.path.join(folder_dir, poster_rel.replace("/", os.sep))
                 if os.path.isfile(poster_full):
@@ -1096,6 +1158,19 @@ def delete_catalog_song(folder, song_id):
                 json.dump(remaining_songs, f, indent=4, ensure_ascii=False)
         except Exception as e:
             return jsonify({"error": f"Error guardando ringtones.json tras borrado: {str(e)}"}), 500
+
+    # Sincronizar borrado con Cloudflare R2 si está configurado
+    try:
+        import subir_r2
+        if subir_r2.is_r2_configured():
+            subir_r2.upload_single_file(json_path, f"{safe_folder}/ringtones.json")
+            if delete_files:
+                if target_song.get("audioPath"):
+                    subir_r2.delete_single_key(f"{safe_folder}/{target_song['audioPath'].split('?', 1)[0]}")
+                if target_song.get("posterPath"):
+                    subir_r2.delete_single_key(f"{safe_folder}/{target_song['posterPath'].split('?', 1)[0]}")
+    except Exception as e:
+        add_log(f"⚠️ Error sincronizando borrado en R2: {e}")
 
     return jsonify({
         "success": True,
@@ -1140,6 +1215,7 @@ def run_script():
         "baserow": "Scripts/descargar_canciones_baserow.py",
         "exportar": "Scripts/exportar_catalogo.py",
         "subir_github": "Scripts/subir_github.py",
+        "subir_r2": "Scripts/subir_r2.py",
         "purgar_cdn": "Scripts/purgar_cdn.py"
     }
     
@@ -1178,7 +1254,7 @@ def run_script():
         if not genero:
             return jsonify({"error": "Debes especificar el género a exportar"}), 400
         args = [genero]
-    elif script_name == "purgar_cdn":
+    elif script_name in ("purgar_cdn", "subir_r2"):
         target = data.get("target", "")
         if target:
             args = [target]

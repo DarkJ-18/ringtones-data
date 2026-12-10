@@ -68,11 +68,11 @@ def main():
             if push_code == 0:
                 print_out("  [OK] Commits subidos con éxito.")
                 try:
-                    import purgar_cdn
-                    print_out("\n>>> DISPARANDO PURGA AUTOMATICA DE CACHE CDN >>>\n")
-                    purgar_cdn.purge_cdn()
+                    import subir_r2
+                    print_out("\n>>> SINCRONIZANDO CON CLOUDFLARE R2 >>>\n")
+                    subir_r2.sync_r2()
                 except Exception as e:
-                    print_out(f"[AVISO] No se pudo purgar la CDN: {e}")
+                    print_out(f"[AVISO] No se pudo sincronizar con Cloudflare R2: {e}")
                 sys.exit(0)
             else:
                 if "403" in str(push_out) or "denied" in str(push_out):
@@ -145,13 +145,13 @@ def main():
     print_out(" TODAS LAS SUBIDAS HAN TERMINADO CON EXITO")
     print_out("=================================================")
 
-    # 4. Disparar purga de cache CDN automatica
+    # 4. Sincronizar archivos nuevos/modificados con Cloudflare R2
     try:
-        import purgar_cdn
-        print_out("\n>>> DISPARANDO PURGA AUTOMATICA DE CACHE CDN >>>\n")
-        purgar_cdn.purge_cdn()
+        import subir_r2
+        print_out("\n>>> SINCRONIZANDO CON CLOUDFLARE R2 >>>\n")
+        subir_r2.sync_r2()
     except Exception as e:
-        print_out(f"[AVISO] No se pudo ejecutar la purga automatica: {str(e)}")
+        print_out(f"[AVISO] No se pudo sincronizar con Cloudflare R2: {str(e)}")
 
 if __name__ == "__main__":
     main()

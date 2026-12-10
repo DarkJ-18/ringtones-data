@@ -418,10 +418,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Purgar CDN con selector
+    // 3. Sincronizar Cloudflare R2 con selector
     document.getElementById('runPurgeBtn')?.addEventListener('click', () => {
         const folder = toolsPurgeSelect ? toolsPurgeSelect.value.trim() : '*';
-        executeScript("purgar_cdn", "toolsConsole", { target: folder });
+        executeScript("subir_r2", "toolsConsole", { target: folder });
     });
     document.getElementById('runGithubBtn').addEventListener('click', () => {
         executeScript("subir_github", "toolsConsole");
@@ -1091,7 +1091,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.getElementById('loadPastedJsonBtn').addEventListener('click', () => {
-        const text = document.getElementById('pasteJsonInput').value.trim();
+        const pasteInputEl = document.getElementById('pasteJsonInput');
+        const text = pasteInputEl.value.trim();
         if (!text) return showToast("Pega un JSON o URLs primero", "warning");
         try {
             const data = JSON.parse(text);
@@ -1099,6 +1100,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 tasksList.innerHTML = '';
                 data.forEach(item => addTask(item));
                 showToast(`✅ Tareas cargadas desde el portapapeles (${data.length})`, "success");
+                pasteInputEl.value = '';
                 pasteJsonBlock.style.display = 'none';
             } else {
                 throw new Error("El JSON debe ser una lista/array []");
@@ -1110,6 +1112,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 tasksList.innerHTML = '';
                 lines.forEach(u => addTask({ url: u }));
                 showToast(`✅ ${lines.length} enlaces detectados y cargados al tablero`, "success");
+                pasteInputEl.value = '';
                 pasteJsonBlock.style.display = 'none';
                 return;
             }
@@ -1481,9 +1484,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    const catalogSourceSelect = document.getElementById('catalogSourceSelect');
+    if (catalogSourceSelect) {
+        const savedSource = localStorage.getItem('catalogSource') || 'cloud';
+        catalogSourceSelect.value = savedSource;
+        catalogSourceSelect.addEventListener('change', () => {
+            localStorage.setItem('catalogSource', catalogSourceSelect.value);
+            if (catalogFolderSelect && catalogFolderSelect.value) {
+                loadCatalog(catalogFolderSelect.value);
+            }
+        });
+    }
+
     async function loadCatalog(folder) {
         if (!folder) return;
         localStorage.setItem('catalogFolder', folder);
+        const sourceMode = catalogSourceSelect ? catalogSourceSelect.value : 'cloud';
         if (catalogLoading) catalogLoading.style.display = 'block';
         if (catalogEmpty) catalogEmpty.style.display = 'none';
         if (catalogGrid) catalogGrid.innerHTML = '';
@@ -1496,7 +1512,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         try {
-            const res = await fetch(`/api/catalog/${encodeURIComponent(folder)}`);
+            const res = await fetch(`/api/catalog/${encodeURIComponent(folder)}?source=${encodeURIComponent(sourceMode)}`);
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || "Error al obtener catálogo");
 
@@ -1569,7 +1585,15 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (song.audio_source === 'local') {
                 badgeHtml = `<span class="catalog-badge success" title="Archivo MP3 guardado en tu disco local">💾 Local</span>`;
             } else if (song.audio_source === 'cdn') {
-                badgeHtml = `<span class="catalog-badge" style="background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);" title="Audio disponible en la nube (CDN)">🌐 En la Nube (CDN)</span>`;
+                badgeHtml = `<span class="catalog-badge" style="background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);" title="Audio reproducido desde Cloudflare R2">☁️ Nube R2</span>`;
+            }
+
+            if (song.r2_enabled) {
+                if (song.in_r2 === true) {
+                    badgeHtml += ` <span class="catalog-badge success" title="Verificado en bucket R2">✓ En R2</span>`;
+                } else if (song.in_r2 === false) {
+                    badgeHtml += ` <span class="catalog-badge warning" title="Aún no subido a Cloudflare R2">⏳ Pendiente R2</span>`;
+                }
             }
 
             if (!song.has_poster) {

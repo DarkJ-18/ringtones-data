@@ -246,22 +246,22 @@
                         </div>
                     </div>
 
-                    <!-- Tarjeta 2: Purgar Servidores CDN -->
+                    <!-- Tarjeta 2: Sincronizar Nube (Cloudflare R2) -->
                     <div class="glass-panel" style="display: flex; flex-direction: column; justify-content: space-between;">
                         <div>
-                            <h3 style="display: flex; align-items: center; gap: 8px;">⚡ Purgar Caché CDN</h3>
+                            <h3 style="display: flex; align-items: center; gap: 8px;">☁️ Sincronizar Cloudflare R2</h3>
                             <p style="font-size: 0.83rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
-                                Fuerza a los servidores globales a actualizar tu catálogo de inmediato si hiciste correcciones manuales sin subir nuevos audios.
+                                Sube de inmediato los audios, portadas y <code>ringtones.json</code> nuevos/modificados directamente a Cloudflare R2.
                             </p>
                             <div class="input-group">
-                                <label>Carpeta a Purgar</label>
+                                <label>Carpeta a Sincronizar</label>
                                 <select id="toolsPurgeSelect">
                                     <option value="*">⚡ [Todas las Carpetas]</option>
                                 </select>
                             </div>
                         </div>
                         <div style="margin-top: 10px;">
-                            <button id="runPurgeBtn" class="btn btn-primary" style="width: 100%; background: var(--accent-purple);">⚡ Purgar jsDelivr</button>
+                            <button id="runPurgeBtn" class="btn btn-primary" style="width: 100%; background: var(--accent-purple);">☁️ Sincronizar R2</button>
                         </div>
                     </div>
 
@@ -283,9 +283,9 @@
                 </div>
 
                 <div class="glass-panel" style="margin-top: 20px; margin-bottom: 20px; text-align: center; border-color: var(--accent);">
-                    <h3>🌐 Sincronización en la Nube (GitHub)</h3>
-                    <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 15px;">Sube automáticamente todas tus carpetas con canciones nuevas y el archivo JSON actualizado directamente a tu repositorio de GitHub para que la aplicación móvil las detecte.</p>
-                    <button id="runGithubBtn" class="btn btn-primary" style="font-size: 1.1rem; padding: 12px 30px;">🚀 Sincronizar y Subir Cambios a GitHub</button>
+                    <h3>🌐 Sincronización Completa (Cloudflare R2 + GitHub)</h3>
+                    <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 15px;">Guarda respaldo en tu repositorio privado de GitHub y sincroniza automáticamente los audios y JSONs con Cloudflare R2.</p>
+                    <button id="runGithubBtn" class="btn btn-primary" style="font-size: 1.1rem; padding: 12px 30px;">🚀 Sincronizar R2 + Respaldo GitHub</button>
                 </div>
 
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
@@ -313,8 +313,15 @@
                                 <option value="">Cargando carpetas...</option>
                             </select>
                         </div>
-                        <div class="input-group" style="margin-bottom: 0; grid-column: span 2;">
-                            <label>🔍 Buscar Canción <span style="color: var(--text-muted); font-size: 0.78rem;">(filtra por título o artista en tiempo real)</span></label>
+                        <div class="input-group" style="margin-bottom: 0;">
+                            <label>☁️ Origen de Lectura</label>
+                            <select id="catalogSourceSelect" style="width: 100%;">
+                                <option value="cloud">☁️ Nube (Cloudflare R2)</option>
+                                <option value="local">💾 Local (Disco)</option>
+                            </select>
+                        </div>
+                        <div class="input-group" style="margin-bottom: 0;">
+                            <label>🔍 Buscar Canción <span style="color: var(--text-muted); font-size: 0.78rem;">(título o artista)</span></label>
                             <div style="display: flex; gap: 10px;">
                                 <input type="text" id="catalogSearchInput" placeholder="Escribe para buscar (ej. Aleluya, Chris Brown...)" style="flex: 1;" />
                                 <button type="button" id="catalogClearSearchBtn" class="btn btn-secondary" style="display: none; padding: 0.5rem 0.8rem;" title="Limpiar búsqueda">✕</button>
