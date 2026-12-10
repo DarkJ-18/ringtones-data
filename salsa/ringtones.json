@@ -1370,5 +1370,257 @@
         "subtitle": "Cano Estremera",
         "audioPath": "audios/cano-estremera-la-boda-de-ella.mp3",
         "posterPath": ""
+    },
+    {
+        "id": "197",
+        "title": "Tania",
+        "subtitle": "Joe Arroyo",
+        "audioPath": "audios/joe-arroyo-tania.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "198",
+        "title": "Quimbara",
+        "subtitle": "Celia Cruz",
+        "audioPath": "audios/celia-cruz-quimbara.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "199",
+        "title": "Buenaventura y Caney",
+        "subtitle": "Grupo Niche",
+        "audioPath": "audios/grupo-niche-buenaventura-y-caney.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "200",
+        "title": "Aguanilé",
+        "subtitle": "Héctor Lavoe",
+        "audioPath": "audios/hector-lavoe-aguanile.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "201",
+        "title": "Película de Amor",
+        "subtitle": "Gilberto Santa Rosa",
+        "audioPath": "audios/gilberto-santa-rosa-pelicula-de-amor.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "202",
+        "title": "Hasta Ayer",
+        "subtitle": "Marc Anthony",
+        "audioPath": "audios/marc-anthony-hasta-ayer.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "203",
+        "title": "Ironía",
+        "subtitle": "Frankie Ruiz",
+        "audioPath": "audios/frankie-ruiz-ironia.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "204",
+        "title": "El Gran Varón",
+        "subtitle": "Willie Colón",
+        "audioPath": "audios/willie-colon-el-gran-varon.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "205",
+        "title": "Maestra Vida",
+        "subtitle": "Rubén Blades",
+        "audioPath": "audios/ruben-blades-maestra-vida.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "206",
+        "title": "Azúcar Pa' Tú Café",
+        "subtitle": "El Gran Combo de Puerto Rico",
+        "audioPath": "audios/el-gran-combo-de-puerto-rico-azucar-pa-tu-cafe.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "207",
+        "title": "Manyoma",
+        "subtitle": "Fruko y sus Tesos",
+        "audioPath": "audios/fruko-y-sus-tesos-manyoma.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "208",
+        "title": "Seduceme",
+        "subtitle": "La India",
+        "audioPath": "audios/la-india-seduceme.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "209",
+        "title": "Apiádate de Mí",
+        "subtitle": "Victor Manuelle",
+        "audioPath": "audios/victor-manuelle-apiadate-de-mi.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "210",
+        "title": "Cara de Niño",
+        "subtitle": "Jerry Rivera",
+        "audioPath": "audios/jerry-rivera-cara-de-nino.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "211",
+        "title": "He Vuelto Por Ti",
+        "subtitle": "Maelo Ruiz",
+        "audioPath": "audios/maelo-ruiz-he-vuelto-por-ti.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "212",
+        "title": "Si Te Preguntan",
+        "subtitle": "Rey Ruiz",
+        "audioPath": "audios/rey-ruiz-si-te-preguntan.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "213",
+        "title": "Me Fallaste",
+        "subtitle": "Eddie Santiago",
+        "audioPath": "audios/eddie-santiago-me-fallaste.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "214",
+        "title": "Nadie Como Ella",
+        "subtitle": "Tito Rojas",
+        "audioPath": "audios/tito-rojas-nadie-como-ella.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "215",
+        "title": "Carro de Fuego",
+        "subtitle": "Orquesta Guayacán",
+        "audioPath": "audios/orquesta-guayacan-carro-de-fuego.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "216",
+        "title": "Echao Pa'lante",
+        "subtitle": "La 33",
+        "audioPath": "audios/la-33-echao-palante.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "217",
+        "title": "Los Entierros",
+        "subtitle": "Cheo Feliciano",
+        "audioPath": "audios/cheo-feliciano-los-entierros.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "218",
+        "title": "El Nazareno",
+        "subtitle": "Ismael Rivera",
+        "audioPath": "audios/ismael-rivera-el-nazareno.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "219",
+        "title": "Acid",
+        "subtitle": "Ray Barretto",
+        "audioPath": "audios/ray-barretto-acid.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "220",
+        "title": "La Zafra",
+        "subtitle": "Richie Ray & Bobby Cruz",
+        "audioPath": "audios/richie-ray-bobby-cruz-la-zafra.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "221",
+        "title": "Soy Boricua",
+        "subtitle": "Bobby Valentín",
+        "audioPath": "audios/bobby-valentin-soy-boricua.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "222",
+        "title": "Milonga Para Una Niña",
+        "subtitle": "Andy Montañez",
+        "audioPath": "audios/andy-montanez-milonga-para-una-nina.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "223",
+        "title": "Date Un Chance",
+        "subtitle": "Luis Enrique",
+        "audioPath": "audios/luis-enrique-date-un-chance.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "224",
+        "title": "Pequeñas Cosas",
+        "subtitle": "Willie González",
+        "audioPath": "audios/willie-gonzalez-pequenas-cosas.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "225",
+        "title": "Fui Tú",
+        "subtitle": "Tony Vega",
+        "audioPath": "audios/tony-vega-fui-tu.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "226",
+        "title": "No Morirá",
+        "subtitle": "DLG",
+        "audioPath": "audios/dlg-no-morira.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "227",
+        "title": "Hoy Aprendí",
+        "subtitle": "Orquesta Adolescentes",
+        "audioPath": "audios/orquesta-adolescentes-hoy-aprendi.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "228",
+        "title": "Agua Que Va a Caer",
+        "subtitle": "Tromboranga",
+        "audioPath": "audios/tromboranga-agua-que-va-a-caer.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "229",
+        "title": "Aquí El Que Baila Gana",
+        "subtitle": "Los Van Van",
+        "audioPath": "audios/los-van-van-aqui-el-que-baila-gana.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "230",
+        "title": "Adiós Amor",
+        "subtitle": "Daniela Darcourt",
+        "audioPath": "audios/daniela-darcourt-adios-amor.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "231",
+        "title": "Tierra Mala",
+        "subtitle": "Yiyo Sarante",
+        "audioPath": "audios/yiyo-sarante-tierra-mala.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "232",
+        "title": "Devil Mas",
+        "subtitle": "Oscar D'León",
+        "audioPath": "audios/oscar-dleon-devil-mas.mp3",
+        "posterPath": ""
     }
 ]
