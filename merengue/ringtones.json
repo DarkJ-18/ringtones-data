@@ -859,5 +859,257 @@
         "subtitle": "Manny Cruz",
         "audioPath": "audios/manny-cruz-sabores.mp3",
         "posterPath": ""
+    },
+    {
+        "id": "124",
+        "title": "Falta Amor",
+        "subtitle": "Juan Luis Guerra",
+        "audioPath": "audios/juan-luis-guerra-falta-amor.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "125",
+        "title": "La Agarradera",
+        "subtitle": "Johnny Ventura",
+        "audioPath": "audios/johnny-ventura-la-agarradera.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "126",
+        "title": "El Funcionario",
+        "subtitle": "Wilfrido Vargas",
+        "audioPath": "audios/wilfrido-vargas-el-funcionario.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "127",
+        "title": "La Pastilla",
+        "subtitle": "Sergio Vargas",
+        "audioPath": "audios/sergio-vargas-la-pastilla.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "128",
+        "title": "Disco Sambao",
+        "subtitle": "Toño Rosario",
+        "audioPath": "audios/tono-rosario-disco-sambao.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "129",
+        "title": "Cama y Mesa",
+        "subtitle": "Fernando Villalona",
+        "audioPath": "audios/fernando-villalona-cama-y-mesa.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "130",
+        "title": "Tonto Corazón",
+        "subtitle": "Rubby Pérez",
+        "audioPath": "audios/rubby-perez-tonto-corazon.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "131",
+        "title": "En Tus Manos",
+        "subtitle": "Milly Quezada",
+        "audioPath": "audios/milly-quezada-en-tus-manos.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "132",
+        "title": "Cómo Olvidar",
+        "subtitle": "Olga Tañón",
+        "audioPath": "audios/olga-tanon-como-olvidar.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "133",
+        "title": "Nuestra Canción",
+        "subtitle": "Elvis Crespo",
+        "audioPath": "audios/elvis-crespo-nuestra-cancion.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "134",
+        "title": "Te Voy a Enseñar a Querer",
+        "subtitle": "Miriam Cruz",
+        "audioPath": "audios/miriam-cruz-te-voy-a-ensenar-a-querer.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "135",
+        "title": "Perdóname la Vida",
+        "subtitle": "Héctor Acosta El Torito",
+        "audioPath": "audios/hector-acosta-el-torito-perdoname-la-vida.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "136",
+        "title": "Fría Como el Viento",
+        "subtitle": "Cuco Valoy",
+        "audioPath": "audios/cuco-valoy-fria-como-el-viento.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "137",
+        "title": "Fuera de Mí",
+        "subtitle": "Rikarena",
+        "audioPath": "audios/rikarena-fuera-de-mi.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "138",
+        "title": "Jardín Prohibido",
+        "subtitle": "Alex Bueno",
+        "audioPath": "audios/alex-bueno-jardin-prohibido.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "139",
+        "title": "Ay Doctor",
+        "subtitle": "Bonny Cepeda",
+        "audioPath": "audios/bonny-cepeda-ay-doctor.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "140",
+        "title": "El Hombre Divertido",
+        "subtitle": "Pochy y Su Cocoband",
+        "audioPath": "audios/pochy-y-su-cocoband-el-hombre-divertido.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "141",
+        "title": "Bésame",
+        "subtitle": "Grupo Manía",
+        "audioPath": "audios/grupo-mania-besame.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "142",
+        "title": "Latinos",
+        "subtitle": "Proyecto Uno",
+        "audioPath": "audios/proyecto-uno-latinos.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "143",
+        "title": "Sueño Contigo",
+        "subtitle": "Ilegales",
+        "audioPath": "audios/ilegales-sueno-contigo.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "144",
+        "title": "De Aquí Pa' Allá",
+        "subtitle": "Manny Cruz",
+        "audioPath": "audios/manny-cruz-de-aqui-pa-alla.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "145",
+        "title": "Merengue y Mambo",
+        "subtitle": "Omega El Fuerte",
+        "audioPath": "audios/omega-el-fuerte-merengue-y-mambo.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "146",
+        "title": "Sukaina",
+        "subtitle": "Las Chicas del Can",
+        "audioPath": "audios/las-chicas-del-can-sukaina.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "147",
+        "title": "No Te Vayas",
+        "subtitle": "Los Toros Band",
+        "audioPath": "audios/los-toros-band-no-te-vayas.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "148",
+        "title": "Tú Me Haces Falta",
+        "subtitle": "Jossie Esteban y la Patrulla 15",
+        "audioPath": "audios/jossie-esteban-y-la-patrulla-15-tu-me-haces-falta.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "149",
+        "title": "Dame Vida",
+        "subtitle": "The New York Band",
+        "audioPath": "audios/the-new-york-band-dame-vida.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "150",
+        "title": "Es Hora de Bailar",
+        "subtitle": "Sandy & Papo",
+        "audioPath": "audios/sandy-papo-es-hora-de-bailar.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "151",
+        "title": "Un Día Más",
+        "subtitle": "Chichi Peralta",
+        "audioPath": "audios/chichi-peralta-un-dia-mas.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "152",
+        "title": "Bombón",
+        "subtitle": "Joseph Fonseca",
+        "audioPath": "audios/joseph-fonseca-bombon.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "153",
+        "title": "Guallando",
+        "subtitle": "Fulanito",
+        "audioPath": "audios/fulanito-guallando.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "154",
+        "title": "El Perdedor",
+        "subtitle": "Ala Jaza",
+        "audioPath": "audios/ala-jaza-el-perdedor.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "155",
+        "title": "El Amor de Mi Vida",
+        "subtitle": "Divas by Jiménez",
+        "audioPath": "audios/divas-by-jimenez-el-amor-de-mi-vida.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "156",
+        "title": "Píntame de Colores",
+        "subtitle": "La Banda Gorda",
+        "audioPath": "audios/la-banda-gorda-pintame-de-colores.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "157",
+        "title": "El Camionero",
+        "subtitle": "Silvio Mora",
+        "audioPath": "audios/silvio-mora-el-camionero.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "158",
+        "title": "El Pichón",
+        "subtitle": "Aramis Camilo",
+        "audioPath": "audios/aramis-camilo-el-pichon.mp3",
+        "posterPath": ""
+    },
+    {
+        "id": "159",
+        "title": "Zúmba Me",
+        "subtitle": "Los Melódicos",
+        "audioPath": "audios/los-melodicos-zumba-me.mp3",
+        "posterPath": ""
     }
 ]
